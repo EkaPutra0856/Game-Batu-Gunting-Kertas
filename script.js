@@ -65,7 +65,6 @@ document.addEventListener('DOMContentLoaded', () => {
     $('modal-bg').classList.remove('open');
     G={
       np:v,
-      // Mengubah properti "wins" menjadi "score", dimulai dari 0
       players:Array.from({length:v},(_,i)=>({name:`Player ${i+1}`,score:0})),
       cur:0,round:0,locked:false,
       tid:null,tv:10,pc:null,ac:null
@@ -93,7 +92,6 @@ document.addEventListener('DOMContentLoaded', () => {
     $('h-round').textContent=`${G.round+1} / ${MAX_R}`;
     
     const pips=$('h-pips');pips.innerHTML='';
-    // Lingkaran visual sekarang hanya menyala maksimal sebatas skor positif (tidak peduli jika minus)
     const total=Math.max(0, Math.min(p.score, MAX_R));
     for(let i=0;i<MAX_R;i++){
       const d=document.createElement('div');
@@ -173,13 +171,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const res=outcome(G.pc,G.ac);
     
-    // LOGIKA SKOR BARU: Menang = +1, Seri = 0, Kalah = -1
     if(res==='win'){
       G.players[G.cur].score += 1;
     } else if(res==='lose') {
       G.players[G.cur].score -= 1;
     }
-    // Jika draw/seri tidak ada penambahan/pengurangan
     
     updHdr();
 
@@ -219,20 +215,37 @@ document.addEventListener('DOMContentLoaded', () => {
   function showResult(){
     const medals=['🥇','🥈','🥉'];
     const rkcls=['rk1','rk2','rk3'];
+    
     // Sorting berdasarkan skor (dari tinggi ke rendah)
     const sorted=[...G.players].map((p,i)=>({...p,i})).sort((a,b)=>b.score-a.score);
     const tb=$('r-tbody');tb.innerHTML='';
+    
+    let currentRank = 1;
+    let previousScore = null;
+
     sorted.forEach((p,i)=>{
+      // Jika skor pemain ini lebih kecil dari pemain sebelumnya, rank turun (angka membesar)
+      if (previousScore !== null && p.score < previousScore) {
+        currentRank++;
+      }
+      previousScore = p.score;
+
+      // Index array untuk medali dan styling css (berbasis rank)
+      const rankIndex = currentRank - 1;
+      const displayMedal = medals[rankIndex] || '#' + currentRank;
+      const displayClass = rkcls[rankIndex] || '';
+
       const tr=document.createElement('tr');
-      tr.className='r-row '+(rkcls[i]||'');
+      tr.className='r-row ' + displayClass;
       tr.style.animationDelay=`${i*.12}s`;
-      // Memasukkan skor sebagai hasil akhir
+      
       tr.innerHTML=`
-        <td class="r-medal">${medals[i]||'#'+(i+1)}</td>
+        <td class="r-medal">${displayMedal}</td>
         <td class="r-name">${p.name}</td>
         <td class="r-wins">${p.score} <span class="of">pts</span></td>`;
       tb.appendChild(tr);
     });
+    
     showScreen('s-result');
   }
 
