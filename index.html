@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gunting Batu Kertas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="bg-syms"></div>
+
+  <div class="screen" id="s-land">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:2rem;text-align:center">
+      <div class="title-stack">
+        <span class="tt1">GUNTING</span>
+        <span class="tt2">BATU</span>
+        <span class="tt3">KERTAS</span>
+      </div>
+      <p class="land-sub">· tantang AI · buktikan kemampuanmu ·</p>
+      <div class="land-icons">
+        <span class="land-ico">✊</span>
+        <span class="land-ico">🖐️</span>
+        <span class="land-ico">✌️</span>
+      </div>
+      <button class="btn-start" id="btn-start">▶ MULAI GAME</button>
+    </div>
+  </div>
+
+  <div id="modal-bg">
+    <div class="modal-box">
+      <div class="mc tl"></div><div class="mc tr"></div>
+      <div class="mc bl"></div><div class="mc br"></div>
+      <span class="m-icon">👥</span>
+      <h2 class="m-title">JUMLAH PEMAIN</h2>
+      <label class="m-label" for="pci">Masukkan jumlah pemain (min. 1)</label>
+      <input type="number" id="pci" class="m-input" value="2" min="1" max="20">
+      <button class="btn-ok" id="btn-ok">✓ &nbsp; OK &nbsp;·&nbsp; MULAI</button>
+    </div>
+  </div>
+
+  <div class="screen hidden" id="s-trans">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:1.2rem;text-align:center">
+      <p class="tr-label">── GILIRAN ──</p>
+      <h2 class="tr-name" id="tr-name">PLAYER 1</h2>
+      <p class="tr-sub">Siapkan dirimu melawan A.I.!</p>
+      <button class="btn-ready" id="btn-ready">⚡ SIAP!</button>
+    </div>
+  </div>
+
+  <div class="screen hidden" id="s-game">
+
+    <div class="game-hdr">
+      <div class="hdr-col">
+        <span class="hdr-lbl">PEMAIN</span>
+        <span class="hdr-val c" id="h-name">Player 1</span>
+      </div>
+      <div class="hdr-col mid">
+        <span class="hdr-lbl">RONDE</span>
+        <span class="hdr-val" id="h-round">1 / 5</span>
+      </div>
+      <div class="hdr-col end">
+        <span class="hdr-lbl">SKOR</span>
+        <div class="pips" id="h-pips"></div>
+      </div>
+    </div>
+
+    <div class="phase" id="phase-sel">
+      <div class="ai-sec">
+        <span class="ai-lbl">⚡ &nbsp;A.I.&nbsp; ⚡</span>
+        <div class="flip-wrap">
+          <div class="c-flip" id="ai-flip">
+            <div class="c-face c-back">
+              <div class="c-back-inner"><span class="c-back-q">?</span></div>
+            </div>
+            <div class="c-face c-front">
+              <span class="c-em" id="ai-em">✊</span>
+              <span class="c-nm" id="ai-nm">BATU</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timer-sec">
+        <div class="t-num" id="t-num">10</div>
+        <div class="t-track"><div class="t-fill" id="t-fill"></div></div>
+      </div>
+
+      <div class="pick-sec">
+        <span class="pick-lbl" id="pick-lbl">PILIH KARTUMU</span>
+        <div class="pick-row" id="pick-row">
+          <div class="p-card" data-c="rock">
+            <span class="p-em">✊</span><span class="p-nm">BATU</span>
+          </div>
+          <div class="p-card" data-c="paper">
+            <span class="p-em">🖐️</span><span class="p-nm">KERTAS</span>
+          </div>
+          <div class="p-card" data-c="scissors">
+            <span class="p-em">✌️</span><span class="p-nm">GUNTING</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase gone" id="phase-vs">
+      <div class="vs-row">
+        <div class="vs-side">
+          <span class="vs-lbl">A.I.</span>
+          <div class="vs-card ai-vc" id="vs-ai">
+            <span class="c-em" id="vs-ai-em">✊</span>
+            <span class="c-nm" id="vs-ai-nm">BATU</span>
+          </div>
+        </div>
+        <div class="vs-mid">
+          <span class="vs-txt" id="vs-txt">VS</span>
+        </div>
+        <div class="vs-side">
+          <span class="vs-lbl">KAMU</span>
+          <div class="vs-card pl-vc" id="vs-pl">
+            <span class="c-em" id="vs-pl-em">✊</span>
+            <span class="c-nm" id="vs-pl-nm">BATU</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="rn" class="gone">
+    <div class="rn-inner">
+      <div class="rn-txt" id="rn-txt">MENANG!</div>
+      <div class="rn-sub" id="rn-sub">Kerja bagus!</div>
+    </div>
+  </div>
+
+  <div class="screen hidden" id="s-result">
+    <div style="display:flex;flex-direction:column;gap:1.5rem;width:100%;max-width:540px;text-align:center;padding:1.5rem">
+      <div>
+        <p class="res-title">🏆 HASIL AKHIR 🏆</p>
+        <p class="res-sub">Peringkat berdasarkan total skor</p>
+      </div>
+      <table class="rtable">
+        <thead>
+          <tr>
+            <th style="width:56px">RANK</th>
+            <th>PEMAIN</th>
+            <th style="text-align:right">SKOR</th>
+          </tr>
+        </thead>
+        <tbody id="r-tbody"></tbody>
+      </table>
+      <button class="btn-menu" id="btn-menu">↩ &nbsp;MAIN MENU</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
