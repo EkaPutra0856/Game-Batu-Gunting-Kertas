@@ -31,10 +31,21 @@
     <div class="modal-box">
       <div class="mc tl"></div><div class="mc tr"></div>
       <div class="mc bl"></div><div class="mc br"></div>
-      <span class="m-icon">👥</span>
-      <h2 class="m-title">JUMLAH PEMAIN</h2>
-      <label class="m-label" for="pci">Masukkan jumlah pemain (min. 1)</label>
-      <input type="number" id="pci" class="m-input" value="2" min="1" max="20">
+      <span class="m-icon">⚙️</span>
+      <h2 class="m-title">PENGATURAN GAME</h2>
+      
+      <div class="m-row" style="margin-bottom: 1rem;">
+        <div class="m-col" style="flex: none; width: 100%;">
+          <label class="m-label" for="r-input">JUMLAH RONDE</label>
+          <input type="number" id="r-input" class="m-input" value="5" min="1" max="20">
+        </div>
+      </div>
+
+      <label class="m-label">DAFTAR PEMAIN</label>
+      <div id="names-container">
+        </div>
+      <button class="btn-add" id="btn-add">+ TAMBAH PEMAIN</button>
+
       <button class="btn-ok" id="btn-ok">✓ &nbsp; OK &nbsp;·&nbsp; MULAI</button>
     </div>
   </div>
